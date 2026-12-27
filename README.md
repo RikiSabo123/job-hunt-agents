@@ -134,7 +134,7 @@ Add the same `command` and `args` under `mcpServers` in `.cursor/mcp.json`.
 2. Add the repository secrets: `GROQ_API_KEY` (free at console.groq.com), `GEMINI_API_KEY` (fallback), `PROFILE_MD` (your CV as markdown, see `profile.example.md`), `MY_EMAIL`, `GMAIL_ADDRESS`, `GMAIL_APP_PASSWORD`.
 3. Actions → **Daily job hunt** → **Run workflow**. After that it runs Sunday–Friday at 07:30 Israel time.
 
-Without `GMAIL_APP_PASSWORD` it runs in dry-run mode, and the CVs and email are downloadable from the run's artifacts.
+Without `GMAIL_APP_PASSWORD` it runs in dry-run mode and sends no email. Results are not uploaded as artifacts, because they contain personal details. To see them, run locally.
 
 ## Run locally
 

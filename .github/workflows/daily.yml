@@ -71,22 +71,5 @@ jobs:
           path: jobs.db
           key: jobs-db-${{ github.run_id }}
 
-      # CVs and the email are also downloadable from the run page for 14 days.
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.guard.outputs.skip != 'true'
-        with:
-          name: results
-          path: |
-            output/
-            outbox/
-          retention-days: 14
-          if-no-files-found: ignore
-
-      # The job board itself, so the MCP server can read the real jobs locally.
-      - uses: actions/upload-artifact@v4
-        if: always() && steps.guard.outputs.skip != 'true'
-        with:
-          name: jobs-db
-          path: jobs.db
-          retention-days: 7
-          if-no-files-found: ignore
+      # Do not upload output/, outbox/ or jobs.db as artifacts: this repo is public,
+      # and they hold personal details (CVs, contact info).
